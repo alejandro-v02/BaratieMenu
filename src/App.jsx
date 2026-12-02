@@ -127,17 +127,22 @@ function Section({ section }) {
       {section.group && <CharGroup group={section.group} />}
       {section.strip && <img className="section-strip" src={section.strip} alt="" loading="lazy" />}
       {section.chips && (
-        <div className="chips-wrap">
-          <div className="chips">
+        <div className="scoops-wrap">
+          <div className="cone-ticket">
+            <span>{section.chips.label}</span>
+            <b>{berry(section.chips.price)}</b>
+          </div>
+          <div className="scoops">
             {section.chips.flavors.map((f) => (
-              <span className="chip" key={f}>
-                {f}
-              </span>
+              <div className="scoop" key={f.name} style={{ '--c': f.color, '--s': f.swirl }}>
+                <span className={`scoop-ball${f.chunks ? ' chunks' : ''}${f.swirl ? ' swirl' : ''}`}>
+                  <i />
+                </span>
+                <span className="scoop-cone" />
+                <b>{f.name}</b>
+              </div>
             ))}
           </div>
-          <p className="chips-price">
-            {section.chips.label} · <b>{berry(section.chips.price)}</b>
-          </p>
         </div>
       )}
       {section.char && section.charBelow && <Character n={section.char} side="below" />}

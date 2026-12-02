@@ -216,7 +216,13 @@ const helados = {
   chips: {
     label: 'Cono',
     price: '5.000',
-    flavors: ['Chocolate', 'Fresa', 'Maracuyá', 'Brownie', 'Veteado de mora'],
+    flavors: [
+      { name: 'Chocolate', color: '#6b3a1e' },
+      { name: 'Fresa', color: '#f08aa5' },
+      { name: 'Maracuyá', color: '#f5c542' },
+      { name: 'Brownie', color: '#4a2a17', chunks: true },
+      { name: 'Veteado de mora', color: '#f3e6ff', swirl: '#7b4b9b' },
+    ],
   },
 }
 
