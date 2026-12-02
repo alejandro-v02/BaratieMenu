@@ -202,7 +202,7 @@ const malteadas = {
   icon: 'shake',
   quote: 'Ricas y cremosas, preparadas por el gremio de cazadores',
   items: [
-    { name: 'Nezuko', tag: 'Chocolate', price: '15.000' },
+    { name: 'Encanto de Nezuko', tag: 'Frutos Rojos', price: '16.000' },
     { name: 'Rengoku', tag: 'Caramelo', price: '15.000' },
     { name: 'Shinobu', tag: 'Mora', price: '15.000' },
   ],
