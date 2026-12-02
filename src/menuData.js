@@ -204,7 +204,7 @@ const malteadas = {
   items: [
     { name: 'Encanto de Nezuko', tag: 'Frutos Rojos', price: '16.000' },
     { name: 'Tentación de Obanai', tag: 'Chocolate', price: '16.000' },
-    { name: 'Shinobu', tag: 'Mora', price: '15.000' },
+    { name: 'Dulce Mitsuri', tag: 'Arequipe', price: '16.000' },
   ],
 }
 
