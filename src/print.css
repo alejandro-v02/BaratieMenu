@@ -1,0 +1,331 @@
+/* Carta para imprimir (tamaño carta, 4 páginas). Misma identidad visual que la web. */
+@page { size: 8.5in 11in; margin: 0; }
+:root { --ink: #1a0d05; --paper: #f6ead2; --panel: #f0d9ad; --brown: #6f4428; --accent: #1d5c6b; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { background: #777; font-family: 'Lora', Georgia, serif; color: var(--ink); }
+@media print { html, body { background: none; } }
+
+.sheet {
+  position: relative; width: 816px; height: 1056px; margin: 0 auto 24px; padding: 34px 40px 40px; overflow: hidden; page-break-after: always; break-after: page;
+  display: flex; flex-direction: column; gap: 8px;
+  background: linear-gradient(rgba(40, 18, 6, .36), rgba(40, 18, 6, .36)), url('/fondo.jpg') center / cover no-repeat, #8a6a3a;
+}
+.sheet:last-child { page-break-after: auto; break-after: auto; }
+@media print { .sheet { margin: 0; } }
+
+/* portada */
+.p-cover { text-align: center; padding-top: 2px; }
+.p-roger { color: var(--ink); line-height: 0; }
+.p-roger svg { width: 58px; height: 58px; }
+.p-cover h1 {
+  font-family: 'Bangers', cursive; font-weight: 400; font-size: 58px; line-height: .95; letter-spacing: 6px; color: var(--paper);
+  -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; text-shadow: 5px 5px 0 var(--ink), 9px 9px 0 #b9793f; transform: rotate(-2deg);
+}
+.p-cover h3 {
+  display: inline-block; margin-top: 8px; padding: 2px 26px; font-family: 'Bangers', cursive; font-weight: 400; font-size: 24px; letter-spacing: 6px; text-transform: uppercase;
+  background: var(--accent); color: var(--paper); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transform: skewX(-10deg);
+}
+.p-cover p { margin-top: 6px; font-family: 'Caveat', cursive; font-weight: 700; font-size: 28px; color: var(--paper); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 2px 2px 0 var(--ink); }
+
+/* secciones */
+.p-section { display: flex; flex-direction: column; gap: 6px; position: relative; }
+.p-head { display: flex; align-items: center; gap: 14px; }
+.p-section.side-right .p-head { flex-direction: row-reverse; }
+.p-section.side-right .p-banners { align-items: flex-end; }
+.badge { flex: none; filter: drop-shadow(3px 3px 0 var(--ink)); }
+.p-banners { display: flex; flex-direction: column; gap: 3px; flex: 1; align-items: flex-start; filter: drop-shadow(3px 3px 0 var(--ink)); min-width: 0; }
+.p-pennant { clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 0 100%, 16px 50%); width: fit-content; max-width: 100%; }
+.p-pennant-title { background: linear-gradient(#5a3416, #2e1508); padding: 8px 34px 8px 26px; }
+.p-pennant-title h2 { font-family: 'Bangers', cursive; font-weight: 400; font-size: 34px; letter-spacing: 2px; text-transform: uppercase; color: var(--paper); line-height: 1.05; }
+.p-pennant-quote { background: var(--paper); padding: 6px 34px 6px 26px; margin-left: 24px; }
+.p-section.side-right .p-pennant-quote { margin-left: 0; margin-right: 24px; }
+.p-pennant-quote p { font-family: 'Caveat', cursive; font-weight: 700; font-size: 20px; line-height: 1.05; color: var(--ink); }
+
+/* platos */
+.p-items { list-style: none; display: grid; gap: 7px 14px; }
+.p-items.cols-1 { grid-template-columns: 1fr; }
+.p-items.cols-2 { grid-template-columns: 1fr 1fr; }
+.p-item-simple {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 14px; border-radius: 22px; background: var(--panel);
+  border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+}
+.p-text { display: flex; flex-direction: column; line-height: 1.1; }
+.p-text small { font-family: 'Bangers', cursive; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+.p-text span { font-weight: 700; font-size: 16px; }
+.p-price {
+  flex: none; padding: 1px 10px 2px; font-family: 'Bangers', cursive; font-size: 20px; letter-spacing: 1px; white-space: nowrap; color: var(--paper);
+  background: linear-gradient(#5a3416, #2e1508); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); transform: rotate(-2deg);
+}
+.p-item-desc { display: flex; flex-direction: column; }
+.p-top { display: flex; align-items: flex-end; gap: 8px; margin: 0 0 -7px 10px; position: relative; z-index: 1; }
+.p-name-chip { padding: 1px 12px 2px; background: #fff; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); font-weight: 700; font-size: 16px; }
+.p-card {
+  display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 12px 14px 8px; background: var(--panel); border: 2.5px solid var(--ink); border-radius: 22px; box-shadow: 3px 3px 0 var(--ink);
+}
+.p-card p { font-size: 13px; line-height: 1.25; font-style: italic; color: var(--brown); }
+.p-rank {
+  flex: none; display: flex; flex-direction: column; align-items: center; width: 40px; padding: 4px 3px 12px; line-height: 1; color: var(--paper);
+  background: linear-gradient(#5a3416, #2e1508); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 9px), 0 100%); margin: -6px 0;
+}
+.p-rank span { font-family: 'Bangers', cursive; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+.p-rank b { font-family: 'Bangers', cursive; font-weight: 400; font-size: 20px; }
+.p-strip { display: block; width: 100%; max-height: 118px; object-fit: contain; object-position: center bottom; margin-top: 2px; filter: drop-shadow(2px 2px 0 var(--ink)); }
+
+/* helados */
+.p-scoops-wrap { position: relative; margin-top: 14px; padding: 26px 12px 12px; background: var(--panel); border: 3px solid var(--ink); border-radius: 26px; box-shadow: 4px 4px 0 var(--ink); }
+.p-cone-ticket {
+  position: absolute; top: -16px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 8px; padding: 3px 10px 3px 14px; white-space: nowrap;
+  background: linear-gradient(#5a3416, #2e1508); border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-2deg);
+}
+.p-cone-ticket span { font-family: 'Bangers', cursive; font-size: 20px; letter-spacing: 2px; text-transform: uppercase; color: var(--paper); }
+.p-cone-ticket b { font-family: 'Bangers', cursive; font-weight: 400; font-size: 22px; color: var(--ink); background: #f6d77a; padding: 0 8px; border: 2px solid var(--ink); }
+.p-scoops { display: flex; justify-content: space-around; }
+.p-scoop { display: flex; flex-direction: column; align-items: center; width: 20%; text-align: center; }
+.p-scoop b { margin-top: 4px; font-family: 'Bangers', cursive; font-weight: 400; font-size: 17px; line-height: 1; }
+.p-ball { position: relative; z-index: 1; width: 64px; height: 56px; border: 2.5px solid var(--ink); border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .55) 0 12%, transparent 13%), var(--c); box-shadow: 2px 2px 0 var(--ink); }
+.p-ball::after { content: ''; position: absolute; left: -3px; right: -3px; bottom: -7px; height: 14px; background: var(--c); border: 2.5px solid var(--ink); border-radius: 0 0 16px 16px; }
+.p-ball i { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+.p-ball.chunks i { background: radial-gradient(circle at 28% 62%, #d9a066 0 4px, transparent 5px), radial-gradient(circle at 64% 40%, #d9a066 0 4px, transparent 5px), radial-gradient(circle at 70% 74%, #c58a4f 0 3px, transparent 4px); }
+.p-ball.swirl i { background: repeating-linear-gradient(135deg, transparent 0 7px, var(--s) 7px 11px); opacity: .85; }
+.p-cone { width: 40px; height: 34px; margin-top: -2px; background: repeating-linear-gradient(45deg, #e8b872 0 6px, #cf9a52 6px 12px); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+/* anuncio de la cajita sorpresa */
+.p-ad { position: relative; margin-top: 10px; padding: 26px 18px 12px; background: linear-gradient(160deg, #f6e3b4, #e2bd7c); border: 4px solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 var(--ink); }
+.p-ad::before { content: ''; position: absolute; inset: 6px; border: 2px dashed var(--brown); border-radius: 9px; pointer-events: none; }
+.p-ad-ribbon {
+  position: absolute; top: -16px; left: 50%; translate: -50% 0; padding: 3px 34px; font-family: 'Bangers', cursive; font-size: 24px; letter-spacing: 3px; white-space: nowrap; color: var(--paper);
+  background: var(--accent); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-2deg);
+}
+.p-ad-body { position: relative; display: grid; grid-template-columns: 150px 1fr auto; gap: 14px; align-items: center; }
+.p-ad-chest { filter: drop-shadow(4px 4px 0 var(--ink)); }
+.p-ad-chest .chest * { animation: none !important; }
+.p-ad-chest .chest .sparkle { opacity: 1 !important; }
+.p-ad-info h3 { font-family: 'Bangers', cursive; font-weight: 400; font-size: 40px; letter-spacing: 3px; line-height: 1; color: var(--paper); -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; text-shadow: 3px 3px 0 #b9793f; }
+.p-ad-tag { margin: 2px 0 8px; font-family: 'Caveat', cursive; font-weight: 700; font-size: 24px; line-height: 1; color: var(--accent); }
+.p-ad-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.p-ad-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px 4px; text-align: center; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 2px 2px 0 var(--ink); }
+.p-ad-icon { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid var(--ink); background: #fff3d2; }
+.p-ad-card b { font-family: 'Bangers', cursive; font-weight: 400; font-size: 14px; letter-spacing: .5px; line-height: 1.05; }
+.p-ad-card small { font-family: 'Caveat', cursive; font-weight: 700; font-size: 14px; line-height: 1; color: var(--brown); }
+.p-ad-price { display: flex; flex-direction: column; align-items: center; padding: 8px 18px; background: linear-gradient(#5a3416, #2e1508); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(3deg); }
+.p-ad-price small { font-family: 'Bangers', cursive; font-size: 14px; letter-spacing: 2px; color: #e0b060; }
+.p-ad-price b { font-family: 'Bangers', cursive; font-weight: 400; font-size: 36px; letter-spacing: 1px; line-height: 1; color: var(--paper); }
+.p-ad-foot { position: relative; margin-top: 8px; text-align: center; font-family: 'Caveat', cursive; font-weight: 700; font-size: 22px; color: var(--ink); }
+
+/* cierre con la mesa a todo el ancho */
+.p-final { position: relative; margin: auto -40px -40px; }
+.p-final img { display: block; width: 100%; height: auto; filter: drop-shadow(2px 2px 0 var(--ink)); }
+.p-final-msg { position: relative; z-index: 2; margin: 0 100px -4px; padding: 14px 20px; text-align: center; background: var(--panel); border: 3px solid var(--ink); border-radius: 28px; box-shadow: 5px 5px 0 var(--ink); }
+.p-final-msg::after { content: ''; position: absolute; left: 52%; bottom: -13px; width: 20px; height: 20px; background: var(--panel); border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(45deg) skew(8deg, 8deg); }
+.p-final-msg p { font-family: 'Caveat', cursive; font-weight: 700; font-size: 26px; color: var(--brown); }
+.p-final-msg strong { font-family: 'Bangers', cursive; font-weight: 400; font-size: 26px; letter-spacing: 1.5px; color: var(--accent); }
+
+.p-footer { margin-top: auto; text-align: center; font-family: 'Bangers', cursive; font-size: 14px; letter-spacing: 2px; color: var(--paper); text-shadow: 1px 1px 0 var(--ink); }
+
+.p-strip.small { max-height: 100px; }
+
+
+/* personajes grandes que resaltan en la carta */
+.p-deco { display: block; margin: auto auto 0; filter: drop-shadow(3px 3px 0 var(--ink)); }
+.p-deco.ship { max-height: 230px; width: auto; }
+.p-deco.goku { max-height: 300px; width: auto; }
+.p-deco.chibis { max-height: 270px; width: auto; }
+.p-strip { max-height: 150px; }
+
+/* anuncio de la cajita más pequeño */
+.p-ad { margin-top: 18px; padding: 20px 14px 8px; box-shadow: 4px 4px 0 var(--ink); }
+.p-ad-ribbon { top: -13px; font-size: 18px; padding: 2px 26px; }
+.p-ad-body { grid-template-columns: 90px 1fr auto; gap: 10px; }
+.p-ad-info h3 { font-size: 28px; -webkit-text-stroke: 5px var(--ink); }
+.p-ad-tag { font-size: 19px; margin: 0 0 5px; }
+.p-ad-cards { gap: 6px; }
+.p-ad-card { padding: 5px 3px; border-radius: 9px; }
+.p-ad-icon { width: 30px; height: 30px; }
+.p-ad-icon svg { width: 20px; height: 20px; }
+.p-ad-card b { font-size: 11px; }
+.p-ad-card small { font-size: 11px; }
+.p-ad-price { padding: 5px 12px; }
+.p-ad-price small { font-size: 11px; }
+.p-ad-price b { font-size: 26px; }
+.p-ad-foot { font-size: 17px; margin-top: 4px; }
+.sheet:nth-of-type(1) .p-strip { max-height: 118px; }
+.p-deco.ship { max-height: 205px; }
+.p-deco.chibis { max-height: 255px; }
+
+/* ===== LECTURA CÓMODA: letras grandes y de buen contraste, para todas las edades ===== */
+.p-cover h3 { font-size: 28px; }
+.p-cover p { font-size: 34px; }
+.p-pennant-title h2 { font-size: 40px; }
+.p-pennant-quote p { font-size: 26px; }
+.p-text small { font-size: 19px; }
+.p-text span { font-size: 22px; }
+.p-price { font-size: 28px; padding: 1px 12px 3px; }
+.p-name-chip { font-size: 22px; padding: 2px 14px 3px; }
+.p-top { margin-bottom: -8px; }
+.p-card { min-height: 54px; padding: 14px 16px 10px; }
+.p-card p { font-size: 19px; line-height: 1.22; font-style: normal; font-weight: 600; color: #2b160b; }
+.p-rank { width: 50px; padding: 5px 3px 14px; }
+.p-rank span { font-size: 13px; }
+.p-rank b { font-size: 27px; }
+.p-item-simple { padding: 6px 16px; }
+.p-cone-ticket span { font-size: 26px; }
+.p-cone-ticket b { font-size: 28px; }
+.p-scoop b { font-size: 21px; margin-top: 6px; }
+.p-ball { width: 72px; height: 62px; }
+.p-cone { width: 44px; height: 38px; }
+.p-ad-ribbon { font-size: 24px; }
+.p-ad-info h3 { font-size: 36px; }
+.p-ad-tag { font-size: 25px; }
+.p-ad-card b { font-size: 16px; }
+.p-ad-card small { font-size: 16px; }
+.p-ad-icon { width: 36px; height: 36px; }
+.p-ad-icon svg { width: 24px; height: 24px; }
+.p-ad-card { padding: 8px 4px; }
+.p-ad-price small { font-size: 15px; }
+.p-ad-price b { font-size: 34px; }
+.p-ad-foot { font-size: 23px; }
+.p-ad-body { grid-template-columns: 110px 1fr auto; }
+.p-final-msg p { font-size: 32px; }
+.p-final-msg strong { font-size: 32px; }
+.p-footer { font-size: 17px; }
+
+/* imágenes grandes, pero sin pasarse */
+.p-deco.ship { max-height: 190px; }
+.p-deco.goku { max-height: 235px; }
+.p-deco.chibis { max-height: 215px; }
+.p-strip { max-height: 150px; }
+.sheet:nth-of-type(1) .p-strip { max-height: 118px; }
+.sheet:nth-of-type(1) .p-cover h1 { font-size: 54px; }
+.sheet:nth-of-type(1) .p-roger svg { width: 50px; height: 50px; }
+.sheet:nth-of-type(1) .p-cover p { font-size: 30px; margin-top: 2px; }
+/* texto del anuncio de la cajita: grande y claro (la caja se mantiene compacta) */
+.p-ad-body { grid-template-columns: 120px 1fr auto; }
+.p-ad-info h3 { font-size: 40px; }
+.p-ad-tag { font-size: 28px; }
+.p-ad-card b { font-size: 19px; }
+.p-ad-card small { font-size: 19px; }
+.p-ad-icon { width: 40px; height: 40px; }
+.p-ad-price b { font-size: 38px; }
+.p-ad-price small { font-size: 17px; }
+.p-ad-foot { font-size: 26px; }
+
+/* ===== anuncio compacto de la cajita (franja entre los platos) ===== */
+.p-ad { display: grid; grid-template-columns: 96px 1fr auto; gap: 12px; align-items: center; margin: 12px 0 4px; padding: 16px 16px 10px; }
+.p-ad::before { inset: 5px; }
+.p-ad-ribbon { top: -14px; font-size: 20px; padding: 2px 26px; }
+.p-ad-body { display: none; }
+.p-ad-chest { width: 96px; }
+.p-ad-info h3 { font-size: 34px; -webkit-text-stroke: 5px var(--ink); }
+.p-ad-list { margin-top: 2px; font-weight: 700; font-size: 19px; line-height: 1.15; color: var(--ink); }
+.p-ad-list i { font-style: normal; color: var(--accent); }
+.p-ad-tag { margin: 2px 0 0; font-size: 24px; }
+.p-ad-cards, .p-ad-foot { display: none; }
+.p-ad-price { padding: 6px 14px; }
+.p-ad-price b { font-size: 32px; }
+
+/* los personajes grandes van juntos en una fila al final de la página 4 */
+.p-deco-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; margin-top: auto; padding-bottom: 14px; }
+.p-deco-row .p-deco { margin: 0; flex: none; }
+.p-deco-row .p-deco.ship { max-height: 210px; }
+.p-deco-row .p-deco.goku { max-height: 200px; }
+.p-deco-row .p-deco.chibis { max-height: 200px; }
+
+/* portada con el logo original enmarcado */
+.p-logo { width: 400px; margin: 0 auto; border: 4px solid var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 6px 6px 0 var(--ink), 0 0 0 7px #e0b060, 10px 10px 0 7px var(--ink); line-height: 0; background: #d8bd8a; }
+.p-logo img { display: block; width: 100%; height: auto; }
+.sheet:nth-of-type(1) .p-cover p { margin-top: 16px; font-size: 32px; }
+.sheet:nth-of-type(1) { gap: 6px; padding-top: 26px; }
+
+.p-logo { width: 340px; }
+.p-slogan { margin-top: auto; text-align: center; font-family: "Caveat", cursive; font-weight: 700; font-size: 30px; line-height: 1; color: var(--paper); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 2px 2px 0 var(--ink); }
+.sheet:nth-of-type(1) { padding-top: 20px; padding-bottom: 14px; gap: 5px; }
+
+/* logo sin marco: los bordes se desvanecen para que su mapa se funda con el fondo de la carta */
+.p-logo { width: 380px; border: 0; border-radius: 0; box-shadow: none; background: none; overflow: visible; }
+.p-logo img {
+  filter: brightness(.8) saturate(.9) contrast(1.03);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-composite: intersect;
+}
+.p-logo { width: 350px; }
+
+/* títulos de cada sección centrados */
+.p-section .p-banners, .p-section.side-right .p-banners { align-items: center; }
+.p-section .p-pennant-quote, .p-section.side-right .p-pennant-quote { margin-left: 0; margin-right: 0; }
+.p-banners .p-pennant { text-align: center; }
+/* un solo grupo de personajes al pie de la página 4, bien grande */
+.p-deco.chibis { max-height: 300px; margin-top: auto; padding-bottom: 14px; }
+.p-logo { width: 318px; }
+.sheet:nth-of-type(1) .p-slogan { font-size: 27px; }
+.sheet:nth-of-type(1) .p-card { padding-top: 12px; padding-bottom: 8px; }
+
+/* el desvanecido ya viene dentro de la imagen (PNG con transparencia): sin máscaras ni filtros, para que se vea igual en cualquier visor de PDF */
+.p-logo img { filter: none; -webkit-mask-image: none; mask-image: none; }
+
+/* ===== anuncio de la cajita en forma de nube ===== */
+.p-ad { position: relative; background: none; border: 0; box-shadow: none; border-radius: 0; padding: 46px 84px 40px 78px; margin: 8px 0; min-height: 210px; grid-template-columns: 92px 1fr auto; }
+.p-ad::before { display: none; }
+.p-ad-cloud { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 0; }
+.p-ad-cloud .shadow { fill: var(--ink); stroke: var(--ink); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.p-ad-cloud .main { fill: #f0d9ad; stroke: var(--ink); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.p-ad > :not(.p-ad-cloud) { position: relative; z-index: 1; }
+.p-ad-ribbon { position: absolute; top: 4px; }
+.p-ad-info h3 { font-size: 32px; }
+.p-ad-list { font-size: 18px; }
+.p-ad-tag { font-size: 23px; }
+.p-ad-price { padding: 5px 12px; }
+.p-ad-price b { font-size: 30px; }
+
+/* si sobra espacio, el contenido se reparte o se centra en la hoja en vez de quedar pegado arriba */
+.sheet { justify-content: space-evenly; }
+.p-footer { position: absolute; left: 0; right: 0; bottom: 12px; margin: 0; }
+.p-deco, .p-deco.chibis { margin: 0 auto; padding-bottom: 0; }
+.p-ad > .p-ad-ribbon { position: absolute; top: 2px; left: 50%; z-index: 2; }
+.p-ad-body { display: none; }
+.p-ad { padding: 62px 110px 56px 104px; min-height: 255px; margin: 4px -10px; grid-template-columns: 84px 1fr auto; gap: 16px; }
+.p-ad-chest { width: 84px; }
+.p-ad-info h3 { font-size: 30px; -webkit-text-stroke: 4px var(--ink); }
+.p-ad-list { font-size: 17px; }
+.p-ad-tag { font-size: 22px; }
+.p-ad-price { transform: rotate(2deg); }
+.p-ad > .p-ad-ribbon { top: 8px; }
+/* círculos de personajes más grandes: las imágenes de abajo se achican para dejarles lugar */
+.p-deco.chibis { max-height: 235px; }
+.p-strip { max-height: 110px; }
+.p-head .badge { margin: -18px 0; position: relative; z-index: 2; }
+.sheet { padding-top: 30px; padding-bottom: 34px; }
+.sheet:nth-of-type(5) .p-final-msg { padding: 10px 20px; }
+.sheet:nth-of-type(5) .p-scoops-wrap { padding-top: 22px; padding-bottom: 8px; }
+.sheet:nth-of-type(5) .p-ball { width: 62px; height: 54px; }
+.sheet:nth-of-type(5) .p-cone { height: 30px; }
+.sheet:nth-of-type(5) { gap: 2px; padding-top: 24px; }
+.sheet:nth-of-type(5) .p-final-msg { margin-bottom: -6px; }
+.sheet:nth-of-type(5) .p-scoops-wrap { margin-top: 8px; }
+.sheet:nth-of-type(5) .p-final { margin-top: 0; }
+.sheet:nth-of-type(5) .p-final-msg p, .sheet:nth-of-type(5) .p-final-msg strong { font-size: 29px; }
+.sheet:nth-of-type(5) .p-head .badge { margin: -26px 0 -22px; }
+/* el círculo ya no se mete encima de las tarjetas de abajo */
+.p-head .badge, .sheet:nth-of-type(5) .p-head .badge { margin: -24px 0 -2px; }
+.p-head { margin-bottom: 4px; }
+
+/* portada: personajes a los lados del logo */
+.p-cover { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.p-cover .p-logo { margin: 0; flex: none; }
+.p-side { display: block; flex: none; height: 218px; width: auto; filter: drop-shadow(3px 3px 0 var(--ink)); }
+.p-side-left { margin-left: 4px; height: 200px; }
+.p-side-right { margin-right: -40px; transform: translateX(9.4%); height: 232px; }
+.p-side-right { height: 214px; margin-top: -4px; margin-bottom: -4px; }
+.p-side-left { height: 196px; }
+
+/* portada: el logo queda exactamente al centro de la hoja, un poco más grande */
+.p-cover { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0; }
+.p-cover .p-logo { width: 340px; justify-self: center; }
+.p-side-left { justify-self: start; margin-left: 4px; height: 205px; }
+.p-side-right { justify-self: end; height: 225px; margin-top: -6px; margin-bottom: -6px; }
+.sheet:nth-of-type(1) { gap: 3px; padding-top: 18px; }
+.sheet:nth-of-type(1) .p-card { padding-top: 11px; padding-bottom: 7px; }
+.sheet:nth-of-type(1) .p-items { gap: 5px 14px; }
+/* Chopper un poco más abajo, junto al logo */
+.p-side-left { margin-top: 40px; }
+.p-side-left { margin-top: 0; position: relative; top: 34px; }
