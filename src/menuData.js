@@ -104,7 +104,7 @@ const especiales = {
   quote: 'El Botín oculto que solo verdaderos piratas se atreven a probar',
   items: [
     { name: 'Tenders Esfera Sagrada del Dragón', desc: 'Lomitos de pollo crispy acompañada de porción de papa amarilla y salsa de la casa', price: '26.000' },
-    { name: 'Electro Costillas Pikachu', price: '35.000' },
+    { name: 'Electro Costillas Pikachu', desc: '350 gr de costilla al horno con porción de papa a la francesa y acompañada de salsa BBQ', price: '35.000' },
     { name: 'Ramen Ichiracku', price: '28.000' },
   ],
 }
