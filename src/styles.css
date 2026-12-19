@@ -697,3 +697,10 @@
 /* la segunda fila queda centrada */
 .scoops { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 0; }
 .scoops .scoop { width: 33.33%; }
+
+/* globos de los personajes en café oscuro: así no se confunden con las tarjetas crema de los platos */
+.char-bubble {
+  background: linear-gradient(#4a2a17, #2e1508); color: var(--paper);
+  box-shadow: 3px 3px 0 var(--ink), inset 0 0 0 2px rgba(224, 176, 96, .5);
+}
+.char-bubble::after { background: #35190b; }

@@ -232,3 +232,7 @@ body.modal-open .app *, body.modal-open .chest-fab, body.modal-open .chest-fab *
   -webkit-text-stroke: 4px #1a0d05; paint-order: stroke fill; text-shadow: 2px 2px 0 #1a0d05; padding: 0 12px;
 }
 .reward-tagline { font-family: Caveat, cursive; font-weight: 700; font-size: 1.6rem; line-height: 1.05; color: #1d5c6b; margin: 2px 0 2px; }
+
+/* mensaje del cofre también en café oscuro, para que resalte sobre las tarjetas */
+.chest-msg { background: linear-gradient(#4a2a17, #2e1508); color: #f6ead2; box-shadow: 2px 2px 0 #1a0d05, inset 0 0 0 2px rgba(224, 176, 96, .5); }
+.chest-msg::after { background: #35190b; }
