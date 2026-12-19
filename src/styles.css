@@ -704,3 +704,6 @@
   box-shadow: 3px 3px 0 var(--ink), inset 0 0 0 2px rgba(224, 176, 96, .5);
 }
 .char-bubble::after { background: #35190b; }
+
+/* Otras Delicias: la última tarjeta reserva la altura del barco, así en pantallas anchas (donde las tarjetas son más bajas) el barco no sube y tapa la Choripapa */
+.has-char.char-wide.stretch-2 .item:nth-child(3) { min-height: 172px; }
