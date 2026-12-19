@@ -166,10 +166,16 @@ function App() {
         <Footer n={2} />
       </div>
 
-      {/* PÁGINA 3: especiales, anuncio de la cajita, bebidas y limonadas */}
+      {/* PÁGINA 3: especiales (con descripciones), anuncio de la cajita y los chibis */}
       <div className="sheet">
         <Block sec={S["Especiales"]} side="left" />
         <BoxAd box={mysteryBox} />
+        <Deco src="/personajes/personaje-5.png" cls="chibis" />
+        <Footer n={3} />
+      </div>
+
+      {/* PÁGINA 4: bebidas */}
+      <div className="sheet">
         <section className="p-section side-right">
           <div className="p-head">
             <Badge icon={bebidas.icon} photo={bebidas.photo} size={BADGE} />
@@ -177,14 +183,8 @@ function App() {
           </div>
         </section>
         <Block sec={S["Limonadas"]} side="left" cols={2} />
-        <Footer n={3} />
-      </div>
-
-      {/* PÁGINA 4: sodas y granizados, con los chibis */}
-      <div className="sheet">
         <Block sec={S["Sodas Saborizadas"]} side="right" cols={2} />
         <Block sec={S["Granizados"]} side="left" cols={2} />
-        <Deco src="/personajes/personaje-5.png" cls="chibis" />
         <Footer n={4} />
       </div>
 
