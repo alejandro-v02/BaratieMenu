@@ -11,6 +11,7 @@ export default function Badge({ icon, photo, pop, size = 74 }) {
         <path id={`b${id}`} d="M 5 50 A 45 45 0 0 0 95 50" />
         <clipPath id={`c${id}`}><circle cx="50" cy="50" r="32" /></clipPath>
       </defs>
+      <circle cx="52.4" cy="52.4" r="48" fill="#1a0d05" />
       {/* anillo con el texto: es lo único que gira */}
       <g className="badge-ring">
         <circle cx="50" cy="50" r="48" fill="#c9985a" stroke="#3a1d0d" strokeWidth="3" />

@@ -48,7 +48,7 @@ function CharGroup({ group }) {
 
   return (
     <div className="char-group" ref={boxRef}>
-      <img src={group.src} alt="" loading="lazy" />
+      <img decoding="async" src={group.src} alt="" loading="lazy" />
       {group.members.map((mem, i) => (
         <button
           type="button"
@@ -125,7 +125,7 @@ function Section({ section }) {
         </ul>
       )}
       {section.group && <CharGroup group={section.group} />}
-      {section.strip && <img className="section-strip" src={section.strip} alt="" loading="lazy" />}
+      {section.strip && <img decoding="async" className="section-strip" src={section.strip} alt="" loading="lazy" />}
       {section.chips && (
         <div className="scoops-wrap">
           <div className="cone-ticket">
@@ -161,7 +161,7 @@ function Divider() {
 }
 
 // Personaje recortado (PNG sin fondo) junto a las tarjetas de una sección.
-// Coloca las imágenes en public/personajes/personaje-1.png ... personaje-6.png
+// Coloca las imágenes en public/personajes/personaje-1.webp ... personaje-6.webp
 // Obanai y Mitsuri: ella flota y los dos dicen frases propias al tocarlos
 function CharDuo({ duo, side }) {
   const [msg, setMsg] = useState(null) // { who, text, key }
@@ -188,10 +188,10 @@ function CharDuo({ duo, side }) {
   return (
     <div className={`section-char char-${side} char-duo`}>
       <button type="button" className="duo-btn duo-mitsuri" onClick={() => talk('mitsuri')} aria-label="Tocar a Mitsuri">
-        <img src={duo.mitsuri.src} alt="" loading="lazy" />
+        <img decoding="async" src={duo.mitsuri.src} alt="" loading="lazy" />
       </button>
       <button type="button" className="duo-btn duo-obanai" onClick={() => talk('obanai')} aria-label="Tocar a Obanai">
-        <img src={duo.obanai.src} alt="" loading="lazy" />
+        <img decoding="async" src={duo.obanai.src} alt="" loading="lazy" />
       </button>
       {msg && (
         <div className={`char-bubble duo-bubble who-${msg.who}${leaving ? ' leaving' : ''}`} key={msg.key} role="status">
@@ -239,7 +239,7 @@ function Character({ n, side, peek, messages, members, bubble, shout, rock }) {
   const img = missing ? (
     <div className="char-placeholder">Personaje {n}</div>
   ) : (
-    <img key={rockKey} className={rockKey ? 'rocking' : undefined} src={`/personajes/personaje-${n}.png`} alt="" loading="lazy" onError={() => setMissing(true)} />
+    <img decoding="async" key={rockKey} className={rockKey ? 'rocking' : undefined} src={`/personajes/personaje-${n}.webp`} alt="" loading="lazy" onError={() => setMissing(true)} />
   )
 
   return (
@@ -331,7 +331,7 @@ function Page({ page, lastPage }) {
           <p>{page.footer[0]}</p>
           <strong>{page.footer[1]}</strong>
         </footer>
-        <img className="finale-img" src="/personajes/final.png" alt="" loading="lazy" />
+        <img decoding="async" className="finale-img" src="/personajes/final.webp" alt="" loading="lazy" />
         </div>
       )}
     </div>
@@ -346,7 +346,7 @@ function Splash({ leaving, onDone }) {
     let waitId
     // se espera a que carguen la imagen de carga y el fondo del menú
     const img = Promise.all(
-      ['/carga.jpg', '/fondo.jpg'].map(
+      ['/carga.webp', '/fondo.webp'].map(
         (src) =>
           new Promise((res) => {
             const im = new Image()
@@ -391,6 +391,17 @@ export default function App() {
   const [phase, setPhase] = useState('loading') // loading -> leaving -> done
   const started = phase !== 'loading'
   const finishLoading = useCallback(() => setPhase('leaving'), [])
+
+  // las animaciones de las secciones que están fuera de la pantalla se pausan (ahorra batería y procesador)
+  useEffect(() => {
+    if (!started || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle('paused', !e.isIntersecting)),
+      { rootMargin: '150px 0px' },
+    )
+    document.querySelectorAll('.section, .finale').forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [started])
 
   useEffect(() => {
     if (phase !== 'leaving') return

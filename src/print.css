@@ -8,7 +8,7 @@ html, body { background: #777; font-family: 'Lora', Georgia, serif; color: var(-
 .sheet {
   position: relative; width: 816px; height: 1056px; margin: 0 auto 24px; padding: 34px 40px 40px; overflow: hidden; page-break-after: always; break-after: page;
   display: flex; flex-direction: column; gap: 8px;
-  background: linear-gradient(rgba(40, 18, 6, .36), rgba(40, 18, 6, .36)), url('/fondo.jpg') center / cover no-repeat, #8a6a3a;
+  background: linear-gradient(rgba(40, 18, 6, .36), rgba(40, 18, 6, .36)), url('/fondo.webp') center / cover no-repeat, #8a6a3a;
 }
 .sheet:last-child { page-break-after: auto; break-after: auto; }
 @media print { .sheet { margin: 0; } }
@@ -329,3 +329,6 @@ html, body { background: #777; font-family: 'Lora', Georgia, serif; color: var(-
 /* Chopper un poco más abajo, junto al logo */
 .p-side-left { margin-top: 40px; }
 .p-side-left { margin-top: 0; position: relative; top: 34px; }
+
+/* los círculos traen su propia sombra */
+.badge { filter: none; }

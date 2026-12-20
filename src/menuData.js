@@ -36,9 +36,9 @@ const entradas = {
 
 const hamburguesas = {
   title: 'Hamburguesas',
-  photo: '/personajes/hamburguesas.jpg',
+  photo: '/personajes/hamburguesas.webp',
   group: {
-    src: '/personajes/tripulacion.png',
+    src: '/personajes/tripulacion.webp',
     members: [
       { name: 'Luffy', left: 0, width: 15, align: 'left', messages: ['¡Quiero carne!', '¡Voy a ser el Rey de los Piratas!', '¡Sanji, tengo hambre!'] },
       { name: 'Zoro', left: 15, width: 12.5, align: 'left', messages: ['No me perdí... ¡el camino se movió!', '¿Hay sake por aquí?', 'Nada de esto me da miedo.'] },
@@ -62,7 +62,7 @@ const hamburguesas = {
 
 const hotdogs = {
   title: 'Hot Dogs',
-  photo: '/personajes/hot-dogs.jpg',
+  photo: '/personajes/hot-dogs.webp',
   icon: 'hotdog',
   quote: 'Cazadores Legendarios',
   items: [
@@ -74,7 +74,7 @@ const hotdogs = {
 
 const otras = {
   title: 'Otras Delicias',
-  photo: '/personajes/otras-delicias.png',
+  photo: '/personajes/otras-delicias.webp',
   char: 2,
   charWide: true,
   charRock: true,
@@ -90,7 +90,7 @@ const otras = {
 
 const especiales = {
   title: 'Especiales',
-  photo: '/personajes/especiales.png',
+  photo: '/personajes/especiales.webp',
   char: 3,
   stretchFirst: true,
   charBubble: 'top',
@@ -124,7 +124,7 @@ const limonadas = {
 
 const sodas = {
   title: 'Sodas Saborizadas',
-  photo: '/personajes/sodas-saborizadas.jpg',
+  photo: '/personajes/sodas-saborizadas.webp',
   char: 4,
   charBubble: 'top',
   charShout: true,
@@ -147,9 +147,9 @@ const sodas = {
 
 const granizados = {
   title: 'Granizados',
-  photo: '/personajes/granizados.jpg',
+  photo: '/personajes/granizados.webp',
   group: {
-    src: '/personajes/personaje-5.png',
+    src: '/personajes/personaje-5.webp',
     members: [
       {
         name: 'Inosuke',
@@ -193,11 +193,11 @@ const granizados = {
 
 const malteadas = {
   title: 'Malteadas',
-  photo: '/personajes/malteadas.jpg',
+  photo: '/personajes/malteadas.webp',
   char: 6,
   charDuo: {
-    obanai: { src: '/personajes/obanai.png', messages: ['...Mitsuri.', '¡Cuidado! ¡Te vas a caer!', 'Qué torpe... pero qué tierna.'] },
-    mitsuri: { src: '/personajes/mitsuri.png', messages: ['¡Kyaa! ¡Me caigooo!', '¡Obanai-san, sálvame!', '¡Esta malteada me hizo volar!'] },
+    obanai: { src: '/personajes/obanai.webp', messages: ['...Mitsuri.', '¡Cuidado! ¡Te vas a caer!', 'Qué torpe... pero qué tierna.'] },
+    mitsuri: { src: '/personajes/mitsuri.webp', messages: ['¡Kyaa! ¡Me caigooo!', '¡Obanai-san, sálvame!', '¡Esta malteada me hizo volar!'] },
   },
   icon: 'shake',
   quote: 'Ricas y cremosas, preparadas por el gremio de cazadores',
@@ -210,7 +210,7 @@ const malteadas = {
 
 const helados = {
   title: 'Helados',
-  photo: '/personajes/helados.png',
+  photo: '/personajes/helados.webp',
   icon: 'icecream',
   quote: 'Sabores para pasar el rato',
   chips: {
@@ -248,7 +248,7 @@ export const pages = [
     fx: 'ザブン!',
     title: 'Bebidas',
     icon: 'lemonade',
-    photo: '/personajes/bebidas.jpg',
+    photo: '/personajes/bebidas.webp',
     subtitle: 'El tesoro más refrescante de los siete mares',
     sections: [limonadas, sodas, granizados],
   },

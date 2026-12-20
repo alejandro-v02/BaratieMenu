@@ -40,6 +40,8 @@ export function Chest({ open = false, auto = false }) {
       {/* haz de luz que sale al abrir */}
       <polygon className="chest-beam" points="20,50 100,50 124,-40 -4,-40" fill={`url(#b${id})`} />
 
+      {/* sombra estática (en vez de un filtro que se repinta con las animaciones) */}
+      <rect className="chest-shadow" x="13.5" y="51.5" width="100" height="50" rx="5" fill="#1a0d05" />
       {/* cuerpo de madera */}
       <rect x="10" y="48" width="100" height="50" rx="5" fill={`url(#w${id})`} stroke="#1a0d05" strokeWidth="3.5" />
       <path d="M36 52V96 M60 52V96 M84 52V96" stroke="#1a0d05" strokeOpacity=".28" strokeWidth="1.6" />

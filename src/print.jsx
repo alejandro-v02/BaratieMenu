@@ -133,11 +133,11 @@ function BoxAd({ box }) {
 function Cover() {
   return (
     <header className="p-cover">
-      <img className="p-side p-side-left" src="/personajes/personaje-4.png" alt="" />
+      <img className="p-side p-side-left" src="/personajes/personaje-4.webp" alt="" />
       <div className="p-logo">
-        <img src="/logo-baratie.png" alt="Baratie, Rey de los piratas" />
+        <img src="/logo-baratie.webp" alt="Baratie, Rey de los piratas" />
       </div>
-      <img className="p-side p-side-right" src="/personajes/personaje-1.png" alt="" />
+      <img className="p-side p-side-right" src="/personajes/personaje-1.webp" alt="" />
     </header>
   )
 }
@@ -170,7 +170,7 @@ function App() {
       <div className="sheet">
         <Block sec={S["Especiales"]} side="left" />
         <BoxAd box={mysteryBox} />
-        <Deco src="/personajes/personaje-5.png" cls="chibis" />
+        <Deco src="/personajes/personaje-5.webp" cls="chibis" />
         <Footer n={3} />
       </div>
 
@@ -203,7 +203,7 @@ function App() {
             <p>Pequeños antojos y grandes sabores</p>
             <strong>¡La combinación perfecta para tu aventura!</strong>
           </div>
-          <img src="/personajes/final.png" alt="" />
+          <img src="/personajes/final.webp" alt="" />
         </div>
       </div>
     </>
