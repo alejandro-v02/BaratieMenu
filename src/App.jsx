@@ -266,7 +266,7 @@ function Character({ n, side, peek, messages, members, bubble, shout, rock }) {
             talk()
             if (rock) setRockKey((k) => k + 1)
           }}
-          aria-label="Tocar al personaje"
+          aria-label={`Tocar al personaje ${n}`}
         >
           {img}
         </button>
